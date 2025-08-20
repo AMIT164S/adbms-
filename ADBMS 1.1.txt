@@ -1,0 +1,37 @@
+-- 1. DDL Commands: Create Tables
+CREATE TABLE Authors (
+    author_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    country VARCHAR(50)
+);
+
+CREATE TABLE Books (
+    book_id INT PRIMARY KEY,
+    title VARCHAR(100),
+    author_id INT,
+    FOREIGN KEY (author_id) REFERENCES Authors(author_id)
+);
+
+-- 2. DML Commands: Insert Data
+INSERT INTO Authors (author_id, name, country)
+VALUES 
+(1, 'Chetan Bhagat', 'India'),
+(2, 'J.K. Rowling', 'United Kingdom'),
+(3, 'George Orwell', 'United Kingdom');
+
+INSERT INTO Books (book_id, title, author_id)
+VALUES 
+(101, 'Five Point Someone', 1),
+(102, '2 States', 1),
+(103, 'Harry Potter and the Philosopher''s Stone', 2),
+(104, 'Harry Potter and the Chamber of Secrets', 2),
+(105, '1984', 3);
+
+-- 3. INNER JOIN: Retrieve Book titles with Author details
+SELECT 
+    b.title AS Book_Title,
+    a.name AS Author_Name,
+    a.country AS Author_Country
+FROM Books b
+INNER JOIN Authors a
+    ON b.author_id = a.author_id;
